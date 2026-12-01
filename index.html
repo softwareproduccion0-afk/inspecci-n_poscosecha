@@ -139,13 +139,8 @@
       <input type="date" id="fechaInspeccion" required>
     </div>
     <div class="field">
-      <label for="realizoInspeccion">REALIZÓ INSPECCIÓN *</label>
-      <select id="realizoInspeccion" required>
-        <option value="">Seleccione...</option>
-        <option value="Paula Patiño">Paula Patiño</option>
-        <option value="Andres Comba">Andres Comba</option>
-        <option value="Angela Tijaro">Angela Tijaro</option>
-      </select>
+      <label for="realizoInspeccion">REALIZÓ INSPECCIÓN (Nombre completo) *</label>
+      <input type="text" id="realizoInspeccion" placeholder="Escribe tu nombre aquí..." required>
     </div>
   </div>
 
@@ -171,7 +166,7 @@
 </div>
 
 <script>
-  const APPS_SCRIPT_URL = "PEGA_AQUI_LA_URL_DE_TU_IMPLEMENTACION_POSCOSECHA";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyIH-1OQiRVqzTS_t6cBN6zoKpA0Dlm9ius1QNMyymYqObDYXlrG76eZ4TPoBIwMXTy/exec";
   const FOTOS_ITEMS = {};
   let guardandoDatos = false;
   let inicioY = 0;
@@ -487,7 +482,7 @@
   async function enviarABaseDatos() {
     const datos = recopilarDatos();
     if (!datos.fecha || !datos.inspector) {
-      alert("Por favor completa la Fecha y selecciona quién realizó la inspección.");
+      alert("Por favor completa la Fecha y escribe quién realizó la inspección.");
       return;
     }
     if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf("PEGA_AQUI") !== -1) {
